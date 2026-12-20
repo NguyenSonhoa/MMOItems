@@ -1,0 +1,12 @@
+name: MMOItemsQA
+version: '1.0.0'
+api-version: '26.3'
+main: local.qa.MMOItemsQA
+depend: [MythicLib, MMOItems]
+commands:
+  miqa:
+    description: Run isolated MMOItems 26.3 integration checks from the local console
+    permission: miqa.run
+permissions:
+  miqa.run:
+    default: op
