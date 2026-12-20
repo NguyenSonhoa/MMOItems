@@ -1,5 +1,11 @@
 # Nhật ký thay đổi MMOItems
 
+## 2026-12-20 · Kiểm tra cài đặt Leaf 26.3
+
+- Thêm `tools/KiemTraJar.java` để xác định tên JAR không đọc được, phát hiện bản thiếu hoặc trùng và đối chiếu SHA-256 của MMOItems cùng MythicLib với Release R1.
+- Trên Leaf 26.3 build 39 cục bộ, bản MythicLib bị cắt ngắn gây lỗi ZIP rồi lỗi thiếu phụ thuộc. Sau khi thay bằng JAR nguyên vẹn, cả bốn lượt kiểm tra vật phẩm trước và sau `/mi reload` qua hai lần khởi động đều đạt. Lần chạy cuối chỉ với hai JAR cũng nạp được 45 loại vật phẩm.
+- Giữ nguyên mã plugin, hai JAR và tag R1. Chưa triển khai lên TEST hoặc MAIN.
+
 ## 2026-12-20 · 6.10.1-paper26.3-r1
 
 ### Tương thích Paper 26.3

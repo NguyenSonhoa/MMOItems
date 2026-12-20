@@ -3,6 +3,26 @@
 Bản dùng nội bộ dựa trên [mã nguồn Phoenix Development](https://gitlab.com/phoenix-dvpmt/mmoitems/-/tree/30206018fdf923e591775559f8b9ebd697387da6).
 Giữ nguyên [giấy phép](LICENSE) của tác giả. Xem [nhật ký thay đổi](CHANGELOG.md) trước khi cài.
 
+### Kiểm tra bản R1 trên Leaf 26.3
+
+Nếu log báo `zip END header not found` rồi báo thiếu `MythicLib`, hãy kiểm tra từng JAR.
+Lỗi ZIP có thể đến từ bất kỳ JAR nào. MMOItems cần MythicLib để khởi động.
+
+1. Dừng máy chủ và sao lưu hai JAR cùng thư mục dữ liệu.
+2. Gói ZIP của Release R1 đã có thư mục `plugins/`. Giải nén ở thư mục gốc máy chủ.
+   Giữ đúng một JAR cho mỗi plugin ngay trong `plugins/`, tránh lồng thành `plugins/plugins/`.
+3. Từ thư mục mã nguồn, dùng JDK 25 chạy lệnh dưới đây với đường dẫn đến thư mục plugin.
+
+```sh
+java tools/KiemTraJar.java /duong-dan-may-chu/plugins
+```
+
+Công cụ chỉ đọc các JAR trực tiếp trong thư mục, kiểm tra khả năng mở tệp và đọc mô tả plugin.
+Với MMOItems và MythicLib, công cụ còn kiểm tra trùng tên và so SHA-256 với đúng hai JAR
+đã phát hành ở R1. Bản tự biên dịch có thể khác SHA-256 dù vẫn hoạt động.
+Mã thoát `0` cho biết kiểm tra đạt, `1` báo lỗi tệp hoặc sai bộ JAR và `2` báo thiếu thư mục.
+Sau khi sửa xong, khởi động lại máy chủ để nạp cả hai plugin.
+
 ### Dựng hai JAR
 
 Dùng JDK 25, Maven 3.9 và Python 3.9 trở lên. Đặt `JAVA_HOME` tới JDK 25.
